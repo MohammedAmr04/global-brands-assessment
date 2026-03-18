@@ -1,3 +1,5 @@
+import { Leaderboard } from "../common/leader-board/leader-board-card";
+
 export default function MainLayout({
   children,
 }: {
@@ -11,10 +13,9 @@ export default function MainLayout({
         </section>
 
         <aside className="lg:col-span-4 flex flex-col gap-6">
-          test
+          <Leaderboard />
           {/* <XPProgressCard />
           <StreakWidget />
-          <Leaderboard />
           <BadgesSection />
           <SkillGraph /> */}
         </aside>
