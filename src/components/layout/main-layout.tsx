@@ -1,0 +1,24 @@
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <main className="max-w-[1500px] mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <section className="lg:col-span-8 flex flex-col gap-10">
+          {children}
+        </section>
+
+        <aside className="lg:col-span-4 flex flex-col gap-6">
+          test
+          {/* <XPProgressCard />
+          <StreakWidget />
+          <Leaderboard />
+          <BadgesSection />
+          <SkillGraph /> */}
+        </aside>
+      </main>
+    </>
+  );
+}
