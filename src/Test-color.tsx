@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
 export default function TestColors() {
   return (
     <div className="p-8 bg-background min-h-screen space-y-6">
+      <img src="/logo.svg" />
       <Card className="max-w-md shadow-card border-border">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-text-primary text-xl font-bold">

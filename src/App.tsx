@@ -1,10 +1,10 @@
 import "./App.css";
-import TestColors from "./Test-color";
+import Header from "./components/layout/header";
 
 function App() {
   return (
     <>
-      <TestColors />
+      <Header />
     </>
   );
 }
