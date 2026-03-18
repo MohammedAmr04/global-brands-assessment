@@ -1,4 +1,5 @@
 import "./App.css";
+import { ContinueLearning } from "./components/common/continue-learning";
 import { MyCoursesSection } from "./components/common/my-courses-section";
 import { RecommendedSection } from "./components/common/recommended-section";
 import WelcomeSection from "./components/common/welcome-section";
@@ -11,6 +12,7 @@ function App() {
       <Header />
       <MainLayout>
         <WelcomeSection />
+        <ContinueLearning />
         <MyCoursesSection />
         <RecommendedSection />
       </MainLayout>
