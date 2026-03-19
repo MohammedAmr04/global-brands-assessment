@@ -3,14 +3,14 @@
 import { Zap, Gift, Bell, ChevronDown, Menu } from "lucide-react";
 import { NAV_LINKS } from "../../services/constants/navs";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "../../components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
+} from "../../components/ui/sheet";
 
 const user = {
   name: "Kamal Mohamed.",
