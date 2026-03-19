@@ -25,14 +25,12 @@ export function RecommendedSection() {
           category="Course"
           duration="1h 30m"
           lessons={3}
-          image="/api/placeholder/400/250"
         />
         <CourseCard
           title="Mastering TypeScript 5.0"
           category="Course"
           duration="1h 30m"
           lessons={3}
-          image="/api/placeholder/400/250"
         />
       </div>
     </div>

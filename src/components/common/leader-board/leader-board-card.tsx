@@ -76,7 +76,7 @@ export function Leaderboard() {
   const podiumOrder = [topThree[1], topThree[0], topThree[2]];
 
   return (
-    <Card className="rounded-lg bg-card overflow-hidden max-w-md">
+    <Card className="rounded-lg bg-card overflow-hidden ">
       <CardHeader className="flex flex-row items-center justify-between px-6 pt-6 pb-2">
         <div className="flex items-center gap-2">
           <CardTitle className="text-xl font-black tracking-tight">

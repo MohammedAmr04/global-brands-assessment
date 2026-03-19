@@ -1,5 +1,16 @@
-import { Zap, Gift, Bell, ChevronDown } from "lucide-react";
+"use client";
+
+import { Zap, Gift, Bell, ChevronDown, Menu } from "lucide-react";
 import { NAV_LINKS } from "../../services/constants/navs";
+
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 const user = {
   name: "Kamal Mohamed.",
@@ -12,16 +23,17 @@ const user = {
 export default function Header() {
   return (
     <header className="w-full sticky top-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="max-w-[1500px] mx-auto px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center rounded-2xl bg-card px-4 py-2 ">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        {/* ===== Logo + Desktop Nav ===== */}
+        <div className="flex items-center rounded-2xl bg-card px-3 sm:px-4 py-2 gap-2">
           <GsgAcademyLogo />
 
-          <nav className="flex items-center gap-1 ">
+          <nav className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all 
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all
                   ${
                     link.active
                       ? "bg-primary text-primary-foreground shadow-sm"
@@ -34,58 +46,71 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-2">
-            {/* Streak Icon */}
-            <div
-              className={`flex items-center  bg-card size-10 justify-center rounded-full text-muted-foreground  hover:bg-primary transition-colors`}
+        {/* ===== Right side ===== */}
+        <div className="flex items-center gap-2 sm:gap-4">
+          {/* Icons */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Streak */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="bg-card rounded-full size-9 sm:size-10 hover:bg-primary hover:text-primary-foreground"
             >
-              <Zap size={16} />
-              <span className="text-sm font-semibold ">{user.streak}</span>
-            </div>
+              <Zap size={15} />
+              <span className="text-sm font-semibold">{user.streak}</span>
+            </Button>
 
-            <div className="relative w-10 h-10">
+            {/* Level ring */}
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10">
               <svg className="absolute inset-0 w-full h-full -rotate-90">
                 <circle
-                  cx="20"
-                  cy="20"
-                  r="18"
+                  cx="50%"
+                  cy="50%"
+                  r="45%"
                   stroke="currentColor"
                   strokeWidth="2"
                   fill="none"
-                  strokeDasharray={113} // 2 * π * r
-                  strokeDashoffset={113 * (1 - 0.7)} // 70%
+                  strokeDasharray={113}
+                  strokeDashoffset={113 * (1 - 0.7)}
                   className="text-primary"
                 />
               </svg>
-
-              <div className="flex items-center justify-center w-full h-full rounded-full bg-card text-primary font-bold text-xs">
+              <div className="flex items-center justify-center w-full h-full rounded-full bg-card text-primary font-bold text-[10px] sm:text-xs">
                 Lv.{user.level}
               </div>
             </div>
 
-            <div
-              className={`flex items-center size-10 justify-center bg-card rounded-full hover:bg-primary transition-colors`}
+            {/* Gift */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hidden sm:flex bg-card rounded-full size-9 sm:size-10 hover:bg-primary hover:text-primary-foreground"
             >
-              <Gift size={16} />
-            </div>
-            {/* Notifications */}
-            <div className="relative flex items-center size-10 p-3 bg-card rounded-full hover:bg-primary transition-colors ">
-              <Bell size={16} />
-              <span className="absolute top-3 end-3.5 w-1 h-1 bg-red-500 rounded-full"></span>
+              <Gift size={15} />
+            </Button>
 
-              <span className="absolute top-0  -end-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-brand-light text-[10px] font-bold ">
+            {/* Notifications */}
+            <div className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="bg-card rounded-full size-9 sm:size-10 hover:bg-primary hover:text-primary-foreground"
+              >
+                <Bell size={15} />
+                <span className="absolute top-2 end-2.5 w-1.5 h-1.5 bg-red-500 rounded-full" />
+              </Button>
+              <span className="absolute -top-1 -end-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold pointer-events-none">
                 2
               </span>
             </div>
           </div>
 
-          {/* User Profile */}
-          <div className="flex items-center bg-card gap-3 cursor-pointer p-1.5 rounded-xl hover:bg-muted transition-colors">
+          {/* User Profile — desktop */}
+          <div className="hidden sm:flex items-center bg-card gap-3 cursor-pointer p-1.5 rounded-xl hover:bg-muted transition-colors">
             <img
               src={user.avatarUrl}
               alt={user.name}
-              className="w-10 h-10 rounded-full object-cover border border-border"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-border"
             />
             <div className="hidden md:flex flex-col">
               <span className="text-sm font-semibold text-foreground leading-none mb-1">
@@ -97,6 +122,96 @@ export default function Header() {
             </div>
             <ChevronDown className="w-4 h-4 text-muted-foreground ms-1" />
           </div>
+
+          {/* Mobile hamburger — Sheet trigger */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="flex md:hidden bg-card rounded-full size-9 hover:bg-muted"
+                aria-label="Open menu"
+              >
+                <Menu size={16} />
+              </Button>
+            </SheetTrigger>
+
+            <SheetContent side="right" className="w-72 p-0">
+              <SheetHeader className="px-5 pt-5 pb-3 border-b border-border">
+                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+
+                {/* User info */}
+                <div className="flex items-center gap-3">
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.name}
+                    className="w-11 h-11 rounded-full object-cover border border-border"
+                  />
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-sm font-semibold text-foreground leading-none mb-1 truncate">
+                      {user.name}
+                    </span>
+                    <span className="text-xs text-muted-foreground leading-none truncate">
+                      {user.email}
+                    </span>
+                  </div>
+                </div>
+              </SheetHeader>
+
+              {/* Nav links */}
+              <nav className="flex flex-col gap-1 p-3">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all
+                      ${
+                        link.active
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      }`}
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </nav>
+
+              {/* Quick stats inside sheet */}
+              <div className="mx-3 mt-2 p-4 rounded-xl bg-muted flex items-center justify-around">
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <Zap size={14} className="text-muted-foreground" />
+                    <span className="text-sm font-bold text-foreground">
+                      {user.streak}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground">
+                    Streak
+                  </span>
+                </div>
+
+                <div className="w-px h-8 bg-border" />
+
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-sm font-bold text-foreground">
+                    Lv.{user.level}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    Level
+                  </span>
+                </div>
+
+                <div className="w-px h-8 bg-border" />
+
+                <div className="flex flex-col items-center gap-1">
+                  <Bell size={14} className="text-muted-foreground" />
+                  <span className="text-[11px] text-muted-foreground">
+                    2 new
+                  </span>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
@@ -105,12 +220,12 @@ export default function Header() {
 
 const GsgAcademyLogo = () => (
   <svg
-    width="100"
+    width="80"
     height="34"
     viewBox="0 0 140 40"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="cursor-pointer"
+    className="cursor-pointer shrink-0"
   >
     <text
       x="0"

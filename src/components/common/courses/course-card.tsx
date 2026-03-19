@@ -7,7 +7,7 @@ interface CourseCardProps {
   category: string;
   duration: string;
   lessons: number;
-  image: string;
+  image?: string;
 }
 
 export function CourseCard({
