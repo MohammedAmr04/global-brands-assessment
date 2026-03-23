@@ -178,35 +178,48 @@ export default function Header() {
 
               {/* Quick stats inside sheet */}
               <div className="mx-3 mt-2 p-4 rounded-xl bg-muted flex items-center justify-around">
-                <div className="flex flex-col items-center gap-1">
-                  <div className="flex items-center gap-1">
-                    <Zap size={14} className="text-muted-foreground" />
-                    <span className="text-sm font-bold text-foreground">
-                      {user.streak}
-                    </span>
-                  </div>
-                  <span className="text-[11px] text-muted-foreground">
-                    Streak
-                  </span>
-                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="bg-card rounded-full size-9 sm:size-10 hover:bg-primary hover:text-primary-foreground"
+                >
+                  <Zap size={15} />
+                  <span className="text-sm font-semibold">{user.streak}</span>
+                </Button>
 
                 <div className="w-px h-8 bg-border" />
 
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-sm font-bold text-foreground">
+                <div className="relative w-9 h-9 sm:w-10 sm:h-10">
+                  <svg className="absolute inset-0 w-full h-full -rotate-90">
+                    <circle
+                      cx="50%"
+                      cy="50%"
+                      r="45%"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      fill="none"
+                      strokeDasharray={113}
+                      strokeDashoffset={113 * (1 - 0.7)}
+                      className="text-primary"
+                    />
+                  </svg>
+                  <div className="flex items-center justify-center w-full h-full rounded-full bg-card text-primary font-bold text-[10px] sm:text-xs">
                     Lv.{user.level}
-                  </span>
-                  <span className="text-[11px] text-muted-foreground">
-                    Level
-                  </span>
+                  </div>
                 </div>
 
                 <div className="w-px h-8 bg-border" />
-
-                <div className="flex flex-col items-center gap-1">
-                  <Bell size={14} className="text-muted-foreground" />
-                  <span className="text-[11px] text-muted-foreground">
-                    2 new
+                <div className="relative">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="bg-card rounded-full size-9 sm:size-10 hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <Bell size={15} />
+                    <span className="absolute top-2 end-2.5 w-1.5 h-1.5 bg-red-500 rounded-full" />
+                  </Button>
+                  <span className="absolute -top-1 -end-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold pointer-events-none">
+                    2
                   </span>
                 </div>
               </div>
